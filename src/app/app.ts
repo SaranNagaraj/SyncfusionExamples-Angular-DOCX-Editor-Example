@@ -46,7 +46,11 @@ export class App {
     // Hide only the built-in Font Family and Font Size dropdowns of the Font group.
     container.ribbon.showItems({ tabId: 'Home', groupIndex: 2, itemIndexes: [0, 1] }, false);
 
+    // Insert by item ID (the Grow Font button, right after the hidden built-in items) so the
+    // dropdowns stay in the first row of the Font group in both Simplified and Classic layouts.
+    // A numeric index resolves to the wrong row and the items move to the end on layout switch.
     const group = { tabId: 'Home', index: 2 };
+    const insertBefore = `${container.element.id}_ribbon_grow_format`;
     container.ribbon.addItem(group, {
       id: FONT_FAMILY_ID,
       type: 'ComboBox',
@@ -57,7 +61,7 @@ export class App {
         allowFiltering: false,
         change: (args: any) => this.onFontFamilyChange(args)
       }
-    }, 0);
+    }, insertBefore);
     container.ribbon.addItem(group, {
       id: FONT_SIZE_ID,
       type: 'ComboBox',
@@ -68,7 +72,7 @@ export class App {
         allowFiltering: false,
         change: (args: any) => this.onFontSizeChange(args)
       }
-    }, 1);
+    }, insertBefore);
   }
 
   onSelectionChange(): void {
