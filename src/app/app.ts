@@ -33,7 +33,7 @@ export class App {
   @ViewChild('container') container!: DocumentEditorContainerComponent;
 
   // Configurable predefined lists. 'Custom' is always appended.
-  fontFamilies: string[] = ['Calibri', 'Arial', 'Times New Roman'];
+  fontFamilies: string[] = ['Calibri', 'Verdana', 'Times New Roman'];
   fontSizes: number[] = [10, 11, 12, 14];
 
   // True while dropdowns are updated from the selection, so no formatting is applied.
