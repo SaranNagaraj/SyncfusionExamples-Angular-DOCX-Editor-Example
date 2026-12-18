@@ -6,6 +6,8 @@ import {
   RibbonService
 } from '@syncfusion/ej2-angular-documenteditor';
 
+import { DEFAULT_SFDT } from './default-document';
+
 const CUSTOM = 'Custom';
 const FONT_FAMILY_ID = 'custom_font_family';
 const FONT_SIZE_ID = 'custom_font_size';
@@ -42,6 +44,7 @@ export class App {
   onCreated(): void {
     const container = this.container;
     container.documentEditor.setDefaultCharacterFormat({ fontFamily: 'Calibri', fontSize: 11 });
+    container.documentEditor.open(DEFAULT_SFDT);
 
     // Hide only the built-in Font Family and Font Size dropdowns of the Font group.
     container.ribbon.showItems({ tabId: 'Home', groupIndex: 2, itemIndexes: [0, 1] }, false);
